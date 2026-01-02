@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Hasnain ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="heart-container"></div>
+
+    <div id="countdown-overlay">
+        <div class="insta-timer">
+            <p class="timer-subtext">Crafting your special moment...</p>
+            <h1 id="timer">3</h1>
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+        </div>
+    </div>
+
+    <section id="page1" class="page">
+        <div class="glass-card">
+            <h1 class="glow"><em>Happy Birthday Meri Jaan❤️...</em></h1>
+            <p id="typing1" class="typewriter"></p>
+            <button class="main-btn" onclick="showPage(2)">Open My Heart</button>
+        </div>
+    </section>
+
+    <section id="page2" class="page">
+        <div class="glass-card">
+            <button class="back-btn" onclick="showPage(1)">← Back</button>
+            <h2 class="glow">January 3rd 2026</h2>
+            <p id="typing2" class="typewriter"></p>
+            <button class="main-btn" onclick="showPage(3)">Click to read some letters for you</button>
+        </div>
+    </section>
+
+    <section id="page3" class="page">
+        <button class="back-btn" onclick="showPage(2)">← Back</button>
+        <h2 class="glow">Little Notes for You</h2>
+        <div class="envelope-grid">
+            <div class="envelope-wrapper" onclick="openLetter(1)"><div class="heart-seal">❤️</div></div>
+            <div class="envelope-wrapper" onclick="openLetter(2)"><div class="heart-seal">❤️</div></div>
+            <div class="envelope-wrapper" onclick="openLetter(3)"><div class="heart-seal">❤️</div></div>
+            <div class="envelope-wrapper" onclick="openLetter(4)"><div class="heart-seal">❤️</div></div>
+            <div class="envelope-wrapper" onclick="openLetter(5)"><div class="heart-seal">❤️</div></div>
+            <div class="envelope-wrapper" onclick="openLetter(6)"><div class="heart-seal">❤️</div></div>
+            <div class="envelope-wrapper" onclick="openLetter(7)"><div class="heart-seal">❤️</div></div>
+            <div class="envelope-wrapper" onclick="openLetter(8)"><div class="heart-seal">❤️</div></div>
+        </div>
+        
+        <div id="letter-modal" class="modal hidden" onclick="closeModal()">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <div class="img-container"><img id="memory-img" src="" alt="Memory"></div>
+                <div class="letter-text-box"><p id="memory-text"></p></div>
+                <button class="close-btn" onclick="closeModal()">Back</button>
+            </div>
+        </div>
+        <button class="main-btn" onclick="showPage(4)">My Promises →</button>
+    </section>
+
+    <section id="page4" class="page">
+        <div class="glass-card scrollable">
+            <button class="back-btn" onclick="showPage(3)">← Back</button>
+            <h2 class="glow">My Promises</h2>
+            <div class="promise-content">
+                <p id="typing4" class="typewriter promise-para"></p>
+            </div>
+            <button class="main-btn" onclick="showPage(5)">Final Surprise</button>
+        </div>
+    </section>
+
+    <section id="page5" class="page">
+        <div class="glass-card">
+            <button class="back-btn" onclick="showPage(4)">← Back</button>
+            <h2 class="glow">Hasnain❤️</h2>
+            <p id="typing5" class="typewriter"></p>
+            <div class="gift-container" onclick="revealGift()">
+                <div id="gift-box">🎁</div>
+                <p id="gift-hint">Tap the gift!</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

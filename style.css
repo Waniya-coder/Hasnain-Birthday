@@ -1,0 +1,58 @@
+:root { --primary: #ff3e3e; }
+body, html { margin: 0; padding: 0; background-color: #000; color: #fff; font-family: 'Georgia', serif; overflow: hidden; height: 100vh; }
+
+#heart-container { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+.heart-drop { position: absolute; color: var(--primary); animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+/* Countdown */
+#countdown-overlay { position: fixed; inset: 0; background: #000; display: flex; justify-content: center; align-items: center; z-index: 9999; }
+.insta-timer { text-align: center; width: 80%; }
+#timer { font-size: 6rem; color: var(--primary); text-shadow: 0 0 20px var(--primary); }
+.progress-bar { width: 100%; height: 4px; background: #222; margin-top: 10px; }
+#progress-fill { width: 100%; height: 100%; background: var(--primary); transition: width 1s linear; }
+
+/* Pages */
+.page { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+.active-page { display: flex !important; }
+
+.glass-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); padding: 40px 20px; border-radius: 20px; border: 1px solid rgba(255, 62, 62, 0.3); width: 90%; max-width: 450px; text-align: center; position: relative; }
+.scrollable { max-height: 80vh; overflow-y: auto; padding-top: 40px; }
+
+/* Grid 4x2 - INCREASED LETTER SIZE */
+.envelope-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 25px 0; width: 100%; }
+.envelope-wrapper { 
+    background: #fff; 
+    height: 70px; /* Increased from 50px */
+    border-radius: 8px; 
+    cursor: pointer; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    transition: 0.3s; 
+    box-shadow: 0 4px 10px rgba(255, 62, 62, 0.2);
+}
+.envelope-wrapper:hover { transform: scale(1.1) translateY(-5px); }
+.heart-seal { color: var(--primary); font-size: 1.8rem; } /* Increased heart size */
+
+/* Buttons & Navigation */
+.back-btn { position: absolute; top: 15px; left: 15px; background: none; border: none; color: #888; cursor: pointer; font-size: 0.9rem; }
+.main-btn { background: none; border: 1px solid var(--primary); color: #fff; padding: 10px 25px; border-radius: 20px; margin-top: 20px; cursor: pointer; }
+
+/* Modal */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background: #111; padding: 20px; border-radius: 15px; width: 85%; max-width: 400px; border: 1px solid var(--primary); text-align: center; }
+#memory-img { max-width: 100%; max-height: 45vh; object-fit: contain; border-radius: 10px; }
+.letter-text-box { margin-top: 15px; font-size: 1rem; line-height: 1.6; color: #eee; }
+
+.promise-para { text-align: left; line-height: 1.8; font-size: 1.05rem; }
+.hidden { display: none !important; }
+
+/* Gift Animation */
+#gift-box { font-size: 4rem; cursor: pointer; animation: shake 1s infinite; margin-top: 20px; }
+@keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(10deg); } 75% { transform: rotate(-10deg); } }
+
+@media (max-width: 600px) {
+    .envelope-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .envelope-wrapper { height: 90px; } /* Even bigger on mobile for easy tapping */
+}
